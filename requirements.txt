@@ -1,0 +1,22 @@
+# INDRA - Intelligent Network Data ROI Analytics
+# Enhanced Prototype Dependencies
+
+# Core Framework
+flask>=2.3.0
+flask-sqlalchemy>=3.0.0
+flask-cors>=4.0.0
+
+# Data Analysis
+pandas>=2.0.0
+numpy>=1.24.0
+scipy>=1.10.0
+openpyxl>=3.1.0
+
+# Visualization
+matplotlib>=3.7.0
+reportlab>=4.0.0
+
+# Development
+python-dotenv>=1.0.0
+
+# Note: Run 'pip install -r requirements.txt' to install all dependencies

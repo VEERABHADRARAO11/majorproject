@@ -1,0 +1,290 @@
+================================================================================
+INDRA - INTELLIGENT NETWORK DATA ROI ANALYTICS
+USER MANUAL
+================================================================================
+
+Welcome to INDRA! This manual will guide you through using the INDRA 
+Analytics Platform for marketing campaign analysis.
+
+INDRA is a full‑stack prototype built as part of a data analytics internship project.  It combines a Python/Flask backend with a modern HTML/CSS/JavaScript frontend to provide marketers with real‑time ROI insights.  The codebase is designed to be readable and extensible, demonstrating best practices in API development, data processing, statistical analysis, and user experience design.
+
+The remainder of this document not only explains how to use the system, but also describes how the code is organized and why each library was chosen.
+
+================================================================================
+TABLE OF CONTENTS:
+================================================================================
+1. Getting Started
+2. Analyzing Campaigns
+3. Managing Campaigns
+4. Viewing Analytics Dashboard
+5. Comparing Campaigns
+6. Importing & Exporting Data
+7. Generating Reports
+8. Customization Options
+9. Troubleshooting
+
+================================================================================
+PROJECT ARCHITECTURE & LIBRARIES
+================================================================================
+
+Backend (Python/Flask):
+- **Flask** provides a lightweight web framework for defining REST endpoints and serving the frontend files.  Every feature (analysis, saving, reporting, imports) is exposed via a route in `app.py`.
+- **SQLAlchemy** is used as an ORM to interact with an SQLite database (`indra_campaigns.db`) so campaign records can be created, queried, updated, and deleted without writing raw SQL.
+- **Pandas** and **NumPy** handle data manipulation and numeric calculations such as CTR, conversion rates, and aggregations; they simplify working with tabular data and avoid division-by-zero errors.
+- **SciPy** adds statistical tools (chi-square tests, confidence intervals) for A/B testing support.
+- **Matplotlib** generates charts server‑side as PNGs when the frontend needs an image (e.g., comparison chart).  The Agg backend is configured for headless operation.
+- **ReportLab** produces professionally formatted PDF reports using the same data, ensuring the system can export high-quality documents.
+- **Flask-CORS** enables cross‑origin requests from the frontend when running in the browser.
+
+Frontend (HTML/CSS/JavaScript):
+- The UI is a single-page application under `frontend/index.html`, styled in `frontend/style.css`, and driven by `frontend/script.js`.
+- **Chart.js** renders interactive charts directly in the browser; custom defaults and gradients are applied to achieve a polished look.
+- **Font Awesome** supplies icons for visual cues and actions.
+- **Shepherd.js** provides an optional guided tour for onboarding new users.
+- Vanilla JavaScript is used for DOM manipulation and fetching data from the Flask API.
+
+Why these libraries?  They were selected for their maturity, ease of integration, and ability to illustrate key concepts:
+- Flask and its ecosystem are popular in the Python community and easy to bootstrap.
+- Pandas/NumPy/SciPy represent industry‑standard tools for data analysis and statistics.
+- Chart.js offers responsive charts with minimal configuration and works well with the project's dark theme.
+- ReportLab ensures the PDF exports look professional without relying on client‑side rendering.
+
+With that context in mind, the rest of the manual explains how to operate the application.
+
+================================================================================
+1. GETTING STARTED:
+================================================================================
+
+Prerequisites:
+- Python 3.x installed on your system
+
+Installation Steps:
+1. Navigate to the project directory:
+   cd d:\major project
+
+2. Install required dependencies:
+   pip install -r requirements.txt
+
+3. Start the application:
+   python app.py
+
+4. Open your web browser and access:
+   http://127.0.0.1:5000
+
+Note: The default currency is Indian Rupee (₹). You can change this in Settings.
+
+================================================================================
+2. ANALYZING CAMPAIGNS:
+================================================================================
+
+Step 1: Enter Campaign Details
+- Campaign Name: Enter a name for your campaign (optional)
+- Channel: Select from available channels (Facebook, Google Ads, Instagram, 
+  LinkedIn, Twitter, Email, YouTube, TikTok)
+
+Step 2: Input Metrics
+Enter the following campaign metrics:
+- Impressions: Number of times your ad was displayed
+- Clicks: Number of times users clicked on your ad
+- Conversions: Number of desired actions (sales, sign-ups, etc.)
+- Revenue: Total revenue generated from the campaign
+- Cost: Total amount spent on the campaign
+
+Step 3: Analyze
+Click the "Analyze Campaign" button to calculate:
+- CTR (Click-Through Rate): Measures engagement effectiveness
+- Conversion Rate: Tracks sales effectiveness
+- ROI (Return on Investment): Calculates financial success
+- CAC (Customer Acquisition Cost): Measures cost efficiency
+- ROAS (Return on Ad Spend): Revenue generated per dollar spent
+
+Step 4: Save Campaign
+After analysis, click "Save Campaign" to store it in the database for 
+future reference and comparison.
+
+================================================================================
+3. MANAGING CAMPAIGNS:
+================================================================================
+
+Viewing Campaign History:
+- Click the "History" button in the header
+- View all saved campaigns in a list
+- Each campaign shows key metrics at a glance
+
+Loading a Campaign:
+- In History view, click on any campaign to load its details
+- The campaign data will populate the input fields
+- You can modify and re-analyze if needed
+
+Deleting a Campaign:
+- In History view, click the delete icon next to a campaign
+- Confirm the deletion when prompted
+
+================================================================================
+4. VIEWING ANALYTICS DASHBOARD:
+================================================================================
+
+Access the Dashboard:
+- Click the "Dashboard" button in the header
+
+Dashboard Features:
+- Total Campaigns: Number of campaigns in the database
+- Total Revenue: Sum of all revenue from campaigns
+- Total Cost: Sum of all campaign costs
+- Total Profit: Revenue minus Cost
+- Average ROI: Mean ROI across all campaigns
+
+Charts Available:
+- ROI by Channel: Bar chart showing ROI for each marketing channel
+- CAC by Channel: Customer Acquisition Cost comparison
+- Revenue Share: Pie chart showing revenue distribution by channel
+
+AI Recommendations:
+- View automated insights on campaign performance
+- Get suggestions for improving ROI
+
+Top Performing Campaigns:
+- See the best performing campaigns based on ROI
+- Recent Campaigns: Quick access to newest saved campaigns
+
+================================================================================
+5. COMPARING CAMPAIGNS:
+================================================================================
+
+Select Campaigns to Compare:
+1. Go to History view
+2. Select 2 or more campaigns using the checkboxes
+3. Click "Compare Selected"
+
+Comparison View Shows:
+- Side-by-side metrics for all selected campaigns
+- Aggregate statistics (average CTR, average ROI, etc.)
+- Winner declaration based on performance
+- Statistical significance of differences
+
+================================================================================
+6. IMPORTING & EXPORTING DATA:
+================================================================================
+
+Exporting Data (CSV):
+1. In History view, click "Export All CSV" to download all campaigns
+2. Or select specific campaigns and click "Export Selected CSV"
+
+Importing Campaigns:
+1. In the main input section, click "Choose File"
+2. Select a CSV or Excel (.xlsx) file with campaign data
+3. The system will automatically map columns and import
+4. Imported campaigns are saved to the database
+
+Download Template:
+- Click "Template" to download a sample CSV format
+- Use this format to ensure proper data import
+
+================================================================================
+7. GENERATING REPORTS:
+================================================================================
+
+Single Campaign Report:
+1. Analyze a campaign
+2. Click "Report" button
+3. A detailed PDF report will be generated and downloaded
+
+Comparison Report:
+1. Select 2+ campaigns in History
+2. Click "Compare" -> "Export PDF"
+3. A comparison PDF report will be generated
+
+Report Contents:
+- Campaign details and metrics
+- Performance charts
+- AI-driven recommendations
+- Professional formatting
+
+================================================================================
+8. CUSTOMIZATION OPTIONS:
+================================================================================
+
+Access Settings:
+- Click the Settings (gear) icon in the header
+
+Customizable Options:
+- Currency Symbol: Choose from ₹ (default), $, €, £, ¥
+- Chart Colors: Customize the color scheme for charts
+
+The selected currency will be used throughout:
+- Input fields
+- Dashboard displays
+- Generated reports
+- Exported files
+
+Theme Toggle:
+- Switch between Dark and Light mode
+- Click the theme icon in the header
+
+Interactive Tour:
+- New users can take an interactive guided tour
+- Click "Start Tour" when prompted
+- The tour covers all main features
+
+================================================================================
+9. TROUBLESHOOTING:
+================================================================================
+
+Application Won't Start:
+- Ensure Python 3.x is installed
+- Check that all dependencies are installed: pip install -r requirements.txt
+- Verify you're in the correct directory
+
+Database Issues:
+- The database file is located at: instance/indra_campaigns.db
+- If corrupted, delete the file to start fresh (data will be lost)
+
+Import Errors:
+- Ensure CSV/Excel file follows the template format
+- Check column headers match expected names
+- Verify data types are correct (numbers for metrics)
+
+PDF Generation Issues:
+- Ensure ReportLab is installed
+- Check write permissions for the output directory
+
+================================================================================
+KEYBOARD SHORTCUTS:
+================================================================================
+
+- Enter: Submit/Analyze form when in input fields
+- Escape: Close modals or cancel operations
+
+================================================================================
+API ENDPOINTS (For Developers):
+================================================================================
+
+If you want to use INDRA programmatically:
+
+POST /analyze - Analyze campaign metrics
+POST /save-campaign - Save a campaign to database
+GET /campaigns - Get all campaigns
+GET /campaigns/<id> - Get specific campaign
+DELETE /campaigns/<id> - Delete a campaign
+POST /campaigns/compare - Compare campaigns
+GET /dashboard/stats - Get dashboard statistics
+GET /dashboard/analytics - Get analytics data
+POST /import/campaigns - Import from CSV/Excel
+POST /export/csv - Export to CSV
+POST /generate-pdf-report - Generate PDF report
+
+================================================================================
+SUPPORT:
+================================================================================
+
+For additional help or issues:
+- Review the README.txt file for technical details
+- Check the TODO.md for planned features
+- Examine app.py for API implementation
+
+================================================================================
+
+Thank you for using INDRA - Intelligent Network Data ROI Analytics!
+The King of Analytics ⚡
+
+================================================================================
